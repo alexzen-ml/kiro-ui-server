@@ -1,0 +1,20 @@
+services:
+  neko:
+    container_name: vscode
+    image: "ghcr.io/m1k1o/neko-apps/vscode:edge"
+    restart: "unless-stopped"
+    shm_size: "2gb"
+    cap_add:
+      - SYS_ADMIN
+    ports:
+      - "8080:8080"
+      - "52100:52100"
+    environment:
+      NEKO_DESKTOP_SCREEN: '1920x1080@30'
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: neko
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: admin
+      NEKO_WEBRTC_TCPMUX: 52100
+      NEKO_WEBRTC_UDPMUX: 52100
+      
+      # NEKO_WEBRTC_NAT1TO1 is correctly commented out to allow auto-discovery
+      # NEKO_WEBRTC_NAT1TO1: 127.0.0.1
