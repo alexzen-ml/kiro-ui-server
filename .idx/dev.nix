@@ -4,7 +4,7 @@
   # Which nixpkgs channel to use.
   channel = "stable-24.05"; # or "unstable"
 
-  # Use https://search.nixos.org/packages to find packages
+  # Use https://search.nixos.org/packages to find packages 3
   packages = [
     pkgs.nixos-container
     # pkgs.go

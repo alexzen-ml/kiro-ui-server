@@ -11,22 +11,18 @@ services:
     ports:
       - "8080:8080"          # Neko web interface
       - "52100:52100/tcp"    # WebRTC TCP
-      - "52100:52100/udp"    # WebRTC UDP
+      # - "52100:52100/udp"    # WebRTC UDP
       - "5900:5900"          # VNC server
     environment:
       NEKO_DESKTOP_SCREEN: '1920x1080@30'
       NEKO_MEMBER_MULTIUSER_USER_PASSWORD: neko
       NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: admin
       NEKO_WEBRTC_TCPMUX: 52100
-      NEKO_WEBRTC_UDPMUX: 52100
+      # NEKO_WEBRTC_UDPMUX: 52100
       NIX_CONFIG: "experimental-features = nix-command flakes"
       DISPLAY: :99
       VNC_PASSWORD: neko
       # NEKO_WEBRTC_NAT1TO1: 127.0.0.1
-    volumes:
-      - neko-data:/home/neko
-      - nix-store:/nix
-
-volumes:
-  neko-data:
-  nix-store:
+    # volumes:
+    #   - /home/user/kiro-ui-server/neko:/home/neko
+    #   - /home/user/kiro-ui-server/neko/store:/nix
